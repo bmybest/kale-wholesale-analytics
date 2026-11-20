@@ -120,5 +120,3 @@ Python (pandas, numpy, scikit-learn, matplotlib, holidays, lunardate), Jupyter, 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Special-day dates are computed from the lunar calendar and the Thai public-holiday list.
 Seasons follow the Thai Meteorological Department (hot 16 Feb - 15 May, rainy 16 May - 15 Oct, cool 16 Oct - 15 Feb).
 
-## Author
-B, computer engineering student. Contact: *[add your e-mail / LinkedIn]*
