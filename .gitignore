@@ -1,0 +1,62 @@
+# =====================================================================
+# This project is built on the records of a real family business.
+# Rule: nothing that contains real company data, real names, or the code
+# that reads the raw files may be published. When in doubt, do NOT publish.
+# =====================================================================
+
+# ---- 1) Real data: never publish ------------------------------------
+data/raw/
+data/clean/
+private/
+data_raw_kana/
+data_SME_raw_*
+docs_private/
+
+# ---- 2) No data at all is published (not even the simulated data)
+# The repository contains code, notebooks (with their saved outputs) and documents only.
+data/
+*.csv
+*.parquet
+*.json
+
+# ---- 3) Code that reads or cleans the raw files: keep on the author's computer only
+# Only the scripts below are published. All other files in src/ are ignored.
+#   01-05  read the raw files and make the clean tables
+#   06     turns real names into codes (it reads the real data)
+#   kana_utils.py  helpers used by 01-05
+src/*
+!src/07_make_event_calendar.py
+!src/08_fetch_weather.py
+!src/09_make_dashboard_tables.py
+!src/10_make_forecast_table.py
+
+# ---- 4) Notebooks: notebooks 00-04 show real rows in their outputs, so they are not published.
+# Only the notebooks below (they use the mock data only) are published.
+notebooks/*
+!notebooks/05_insights_margin.ipynb
+!notebooks/06_event_effect.ipynb
+!notebooks/07_season_weather.ipynb
+!notebooks/08_forecast.ipynb
+!notebooks/09_order_size_newsvendor.ipynb
+
+# ---- 5) Extra safety nets (file types that often hold private data) --
+*.xlsx
+*.xls
+*.pbix
+*.pbit
+.env
+*.key
+*_map.csv
+
+# ---- 6) Python / Jupyter noise ---------------------------------------
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# ---- 7) The Streamlit app reads the data files, which are not published, so it is not published either
+app.py
+README-STREAMLIT.md
