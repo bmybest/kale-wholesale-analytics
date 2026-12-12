@@ -57,6 +57,5 @@ venv/
 .DS_Store
 Thumbs.db
 
-# ---- 7) The Streamlit app reads the data files, which are not published, so it is not published either
-app.py
+# ---- 7) Streamlit source may be published; its required local datasets remain excluded
 README-STREAMLIT.md

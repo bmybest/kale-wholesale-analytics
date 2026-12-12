@@ -3,7 +3,7 @@
 Data: real daily sales, farm purchase and cost records from a family kale wholesale business (Apr 2022 - Dec 2025).
 All figures below come from the **mock dataset** (names turned into codes, all money multiplied by one hidden constant).
 Quantities (bags) and dates are unchanged. Ratios such as margin share and demand index are not affected by the constant.
-Scope: **credit sales only** (4.49M bags, usable rows after cleaning). Margin per bag = selling total - farm buy price x bags.
+Scope: **usable credit sales only** (4.49M bags, usable rows after cleaning). Cash sales are excluded because daily cash revenue is incomplete and does not reconcile with the 2023 P&L. Margin per bag = selling total - farm buy price x bags.
 
 ## 1. Bangkok buys 23% of the bags but gives only 6% of the margin
 
@@ -37,14 +37,14 @@ The shop's belief "sales are higher before special days" is only supported for C
 ## 4. What this means for planning
 
 Chinese New Year is the one event worth putting into a demand forecast as a feature. Other events and seasons should be tested,
-but should not be assumed to help. Weather is not yet tested (see limits).
+but should not be assumed to help. Weather shows negligible association in the notebook analysis (largest absolute correlation about 0.07), but this is not evidence that weather has no causal effect.
 
 ## Limits
 
 - Only 3-4 occurrences per event, so no statistical test is possible. Results show a pattern, not proof.
 - Only 4 years for season checks. A season that wins in 1-2 years is treated as no season effect.
-- Weather (Kanchanaburi rain and temperature) is **not analysed yet**: the data download must be run on a computer with internet access. Decision on using weather in the model is pending.
-- Cash sales are not in these results. The daily cash revenue in the profit table is about 10x the cash line in the 2023 P&L (26.2M vs 2.6M for Jan-Jun 2023). This is unresolved and needs an answer from the shop.
+- Weather (Kanchanaburi rain and temperature) was analysed using the saved weather series: strongest absolute Spearman correlation with short-term credit-demand, buying-price, selling-price or margin indices is about 0.07 (negligible). This is one location estimate and correlation does not prove absence of a causal effect.
+- Cash sales are excluded from these results. The daily cash revenue in the profit table is about 10x the cash line in the 2023 P&L (26.2M vs 2.6M for Jan-Jun 2023), so cash performance is outside the scope until the records can be reconciled.
 - About 23% of cash days in 2022 (13% in 2025) have revenue or quantity missing, and credit rows without a unit price are dropped (74 rows).
 - Buy price comes from the farm file by destination group. Transport is already net in the Nakhon Pathom and Bangkok totals, so margin there is after transport, but labour and other costs are not included.
 - Mock data: use the ratios and shares. Do not read the baht amounts as the real business.
